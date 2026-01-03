@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Notification</title>
+<style>
+body{font-family:Arial;padding:20px}
+#toast{visibility:hidden;min-width:250px;background:#333;color:#fff;text-align:center;padding:12px;position:fixed;bottom:20px;right:20px}
+#toast.show{visibility:visible}
+</style>
+</head>
+<body>
+
+<h3>Student Birthday Notifications</h3>
+<button onclick="checkBirthdays()">Check Today</button>
+
+<div id="toast"></div>
+
+<script>
+const students=[
+{name:"Amit",dob:"2008-01-03"},
+{name:"Riya",dob:"2009-06-15"},
+{name:"Karan",dob:"2007-01-03"}
+]
+
+function checkBirthdays(){
+const today=new Date()
+const tDay=today.getDate()
+const tMonth=today.getMonth()
+let msg="No birthdays today"
+
+students.forEach(s=>{
+const d=new Date(s.dob)
+if(d.getDate()===tDay && d.getMonth()===tMonth){
+msg="Today is "+s.name+"'s birthday"
+showToast(msg)
+}
+})
+
+if(msg==="No birthdays today"){
+showToast(msg)
+}
+}
+
+function showToast(text){
+const toast=document.getElementById("toast")
+toast.innerHTML=text
+toast.className="show"
+setTimeout(()=>{toast.className=""},3000)
+}
+</script>
+
+</body>
+</html>
